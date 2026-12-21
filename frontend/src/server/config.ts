@@ -1,8 +1,12 @@
 import "server-only";
 import { z } from "zod";
-import deployment from "@/config/deployment.json";
+import { loadServerDeployment } from "@/config/server-deployment";
 
 const Env = z.object({
+  ALERTS_ORIGIN: z.url().refine((value) => new URL(value).origin === value && value.startsWith("https://")).optional(),
+  ALERTS_FROM_EMAIL: z.string().min(1).optional(),
+  RESEND_API_KEY: z.string().min(1).optional(),
+  ALERTS_SHARE_DROP_BPS: z.coerce.number().int().min(1).max(10_000).default(100),
   KEEPER_SECRET: z.string().startsWith("S").optional(),
   FAUCET_ISSUER_SECRET: z.string().startsWith("S").optional(),
   /** Shared secret for /api/cron/tick (sent by Supabase pg_cron). */
@@ -22,7 +26,7 @@ const env = Env.parse(process.env);
 export const config = {
   ...env,
   supabaseUrl: env.SUPABASE_URL ?? env.NEXT_PUBLIC_SUPABASE_URL,
-  deployment,
+  deployment: loadServerDeployment(),
 };
 
 /** Mainnet references from NEMA_BRIEF.md (verified on StellarExpert). */

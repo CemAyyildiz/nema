@@ -1,3 +1,4 @@
+import { History } from "@/components/transparency/History";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Badge, Card } from "@/components/ui/Card";
 import { config, explorer } from "@/lib/config";
@@ -5,14 +6,6 @@ import { pages } from "@/lib/seo";
 
 export const metadata = pages.transparency;
 
-const contracts = [
-  { name: "Nema Vault", id: config.contracts.vault, note: "Holds deposits, mints and burns nUSDT0" },
-  { name: "XOXNO Strategy", id: config.contracts.strategyXoxno, note: "Supplies USDT0 to the lending controller" },
-  { name: "nUSDT0 (SAC)", id: config.assets.nusdt0.contract, note: "Admin is the vault; issuer key disabled" },
-  { name: "USDT0 (SAC)", id: config.assets.usdt0.contract, note: "Mock on testnet" },
-  { name: "Lending market", id: config.contracts.lending, note: "XOXNO-compatible mock on testnet" },
-  { name: "Price oracle", id: config.contracts.oracle, note: "SEP-40 mock on testnet" },
-];
 
 const adminCan = [
   "Pause new deposits",
@@ -41,6 +34,15 @@ const safeguards = [
 ];
 
 export default function TransparencyPage() {
+  const testnet = config.network === "testnet";
+  const contracts = [
+    { name: "Nema Vault", id: config.contracts.vault, note: "Holds deposits, mints and burns nUSDT0" },
+    { name: "XOXNO Strategy", id: config.contracts.strategyXoxno, note: "Supplies USDT0 to the lending controller" },
+    { name: "nUSDT0 (SAC)", id: config.assets.nusdt0.contract, note: "Admin is the vault; issuer key disabled" },
+    { name: "USDT0 (SAC)", id: config.assets.usdt0.contract, note: testnet ? "Mock on testnet" : "USDT0 asset" },
+    { name: "Lending market", id: config.contracts.lending, note: testnet ? "XOXNO-compatible mock on testnet" : "XOXNO lending controller" },
+    { name: "Price oracle", id: config.contracts.oracle, note: testnet ? "SEP-40 mock on testnet" : "SEP-40 oracle" },
+  ];
   return (
     <>
       <PageHeader kicker="Everything on-chain, everything verifiable" title="Transparency">
@@ -49,7 +51,7 @@ export default function TransparencyPage() {
         </p>
       </PageHeader>
       <div className="mx-auto max-w-5xl px-5 pb-24 pt-10 sm:px-8">
-        <Card className="!bg-clown p-6">
+        {testnet && <Card className="!bg-clown p-6">
           <div className="flex items-center gap-2">
             <Badge tone="neutral">Testnet demo</Badge>
           </div>
@@ -58,7 +60,9 @@ export default function TransparencyPage() {
             in for by a mock market implementing the same controller interface, so the production strategy adapter runs
             unchanged. Rates mirror XOXNO&apos;s live mainnet USDT0 rate.
           </p>
-        </Card>
+        </Card>}
+
+        <History />
 
         <section className="mt-12">
           <h2 className="font-display text-[30px] uppercase">Contracts</h2>
