@@ -1,12 +1,9 @@
-import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Badge, Card } from "@/components/ui/Card";
 import { config, explorer } from "@/lib/config";
+import { pages } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Transparency · Nema",
-  description: "Contracts, admin powers and safety parameters of the Nema vault.",
-};
+export const metadata = pages.transparency;
 
 const contracts = [
   { name: "Nema Vault", id: config.contracts.vault, note: "Holds deposits, mints and burns nUSDT0" },

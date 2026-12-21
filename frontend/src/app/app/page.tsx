@@ -1,10 +1,7 @@
-import type { Metadata } from "next";
+import { pages } from "@/lib/seo";
 import { VaultApp } from "@/components/vault/VaultApp";
 
-export const metadata: Metadata = {
-  title: "Vault · Nema",
-  description: "Deposit USDT0 and earn yield with nUSDT0.",
-};
+export const metadata = pages.vault;
 
 export default function VaultPage() {
   return <VaultApp />;
