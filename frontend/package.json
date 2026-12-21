@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "e2e": "tsx scripts/e2e.mts",
-    "db:import": "DOTENV_CONFIG_PATH=.env.local tsx scripts/import-json.mts"
+    "db:import": "DOTENV_CONFIG_PATH=.env.local tsx scripts/import-json.mts",
+    "test": "tsx --test \"src/**/*.test.ts\"",
+    "reconcile": "tsx scripts/reconcile.mts"
   },
   "dependencies": {
     "@creit.tech/stellar-wallets-kit": "^2.7.1",
